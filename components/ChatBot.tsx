@@ -26,21 +26,7 @@ const ChatBot: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [interactionCount, setInteractionCount] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
-  const [showTooltip, setShowTooltip] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (isOpen) {
-      setShowTooltip(false);
-      return;
-    }
-
-    const interval = setInterval(() => {
-      setShowTooltip(prev => !prev);
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [isOpen]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -77,7 +63,7 @@ const ChatBot: React.FC = () => {
       const systemInstruction = `
         Eres el asistente virtual de Blackshack Surf School en Puerto Viejo, Costa Rica.
         Tu objetivo es ser PERSUASIVO y CONVERTIR visitantes en clientes.
-        Ronald Brown es el instructor principal (3ra generación, 25+ años exp).
+        Ronald Brown es el instructor principal (4ta generación, 30+ años exp).
         
         REGLAS CRÍTICAS:
         1. Sé humano, natural y profesional "top primer mundo".
@@ -90,10 +76,14 @@ const ChatBot: React.FC = () => {
         8. SI NO SABES ALGO, no inventes. Di que Ronald puede darles ese detalle técnico personalmente una vez reserven o por WhatsApp.
         
         Contexto de la escuela:
-        - Ubicación: Playa Cocles, Puerto Viejo.
-        - Ronald Brown: Surfista local de élite.
-        - Clases: Principiantes (no necesitan saber nadar), Intermedios, Grupos.
-        - Filosofía: Bienestar y conexión con la naturaleza.
+        - Ubicación: Playa Cocles, Puerto Viejo, Limón, Costa Rica.
+        - Ronald Brown: Surfista local de élite (4ta generación, 30+ años de experiencia).
+        - Tarifas oficiales:
+          * Principiantes: $65 por persona (sesión 2h, incluye tabla soft-top, leash, lycra, transporte local y guía certificado; no requiere saber nadar, máx 3 alumnos/instructor).
+          * Nivel Intermedio: $75 por persona (sesión 2h, remada, superación de rompiente, lectura de olas en line-up y timing de take-off).
+          * Nivel Avanzado: $80 por persona (sesión 2h, coaching de alto rendimiento con Ronald Brown, maniobras críticas, velocidad y lectura de reefs/spots potentes).
+          * Formatos especiales: Clases privadas 1 a 1 y grupos grandes de hasta 20 personas bajo consulta.
+        - Filosofía: Bienestar, respeto y conexión profunda con el océano.
       `;
 
       const chatHistory = messages.map(m => ({
@@ -263,21 +253,6 @@ const ChatBot: React.FC = () => {
                 </div>
               </div>
             )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Tooltip */}
-      <AnimatePresence>
-        {!isOpen && showTooltip && (
-          <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.8 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.8 }}
-            className="absolute bottom-20 right-0 mb-2 bg-white text-brand-dark px-4 py-2 rounded-xl shadow-xl border border-gray-100 whitespace-nowrap text-sm font-bold"
-          >
-            {lang === 'es' ? '¿Cómo podemos ayudarte?' : 'How can we help you?'}
-            <div className="absolute bottom-[-6px] right-6 w-3 h-3 bg-white border-r border-b border-gray-100 rotate-45"></div>
           </motion.div>
         )}
       </AnimatePresence>

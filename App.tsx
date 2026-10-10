@@ -5,6 +5,7 @@ import Hero from './components/Hero.tsx';
 import About from './components/About.tsx';
 import Services from './components/Services.tsx';
 import Process from './components/Process.tsx';
+import PhotoShowcase from './components/PhotoShowcase.tsx';
 import Trust from './components/Trust.tsx';
 import BookingForm from './components/BookingForm.tsx';
 import Footer from './components/Footer.tsx';
@@ -52,6 +53,7 @@ const App: React.FC = () => {
           <About />
           <Services />
           <Process />
+          <PhotoShowcase />
           <Trust />
           <section className="py-32 bg-brand-gray">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

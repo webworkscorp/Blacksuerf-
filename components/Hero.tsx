@@ -1,27 +1,40 @@
 
-import React from 'react';
+import React, { useRef, useEffect } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../constants.tsx';
 
 const Hero: React.FC = () => {
   const { t } = useLanguage();
+  const videoRef = useRef<HTMLVideoElement>(null);
   
-  // URL del video real de Blackshack proporcionada por el usuario
-  const videoUrl = "https://mqajxigehitkgdtepqzi.supabase.co/storage/v1/object/public/Video%20surf/453dc8f6-7b59-43ed-b02b-a643da275e6a.mov";
+  // Video de fondo de ScreenPal (https://go.screenpal.com/watch/cO66qNnxRh1)
+  const videoSrc = "/videos/hero-surf.mp4";
+  const posterSrc = "/videos/hero-surf-poster.jpg";
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.defaultMuted = true;
+      videoRef.current.muted = true;
+      videoRef.current.play().catch(() => {
+        // En caso de que el navegador restrinja autoplay sin interacción
+      });
+    }
+  }, []);
 
   return (
     <section className="relative min-h-[95vh] flex flex-col bg-brand-dark overflow-hidden pt-48 pb-20">
       {/* Background Video Layer */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <video
+          ref={videoRef}
           autoPlay
           muted
           loop
           playsInline
-          className="w-full h-full object-cover opacity-60 scale-105"
+          poster={posterSrc}
+          className="w-full h-full object-cover opacity-60"
         >
-          <source src={videoUrl} type="video/quicktime" />
-          <source src={videoUrl} type="video/mp4" />
+          <source src={videoSrc} type="video/mp4" />
         </video>
         {/* Overlay para profundidad y legibilidad */}
         <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-brand-dark/20"></div>

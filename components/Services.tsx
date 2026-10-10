@@ -1,92 +1,215 @@
-
 import React from 'react';
-import { useLanguage } from '../constants.tsx';
-import { Play } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import { useLanguage, BRAND } from '../constants.tsx';
+
+const LoopingVideo: React.FC<{ src: string; className?: string }> = ({ src, className }) => {
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+
+  React.useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.defaultMuted = true;
+      videoRef.current.muted = true;
+      videoRef.current.play().catch(() => {});
+    }
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="auto"
+      className={className}
+    >
+      <source src={src} type="video/mp4" />
+    </video>
+  );
+};
 
 const Services: React.FC = () => {
   const { t, lang } = useLanguage();
-  
-  const exampleVideoUrl = "https://mqajxigehitkgdtepqzi.supabase.co/storage/v1/object/public/Video%20surf/48cb0426-fc19-4920-995a-0cd8603f8f76.mov";
+
+  const getWhatsAppBookingUrl = (lessonTitle: string, price: string, unit: string) => {
+    const text = lang === 'es'
+      ? `Hola Ronald! 👋 Me gustaría reservar la sesión: *${lessonTitle}* (${price} ${unit}).`
+      : `Hi Ronald! 👋 I would like to book the session: *${lessonTitle}* (${price} ${unit}).`;
+    return `${BRAND.whatsapp}?text=${encodeURIComponent(text)}`;
+  };
 
   return (
-    <section id="services" className="py-32 bg-brand-gray border-y border-gray-100">
+    <section id="services" className="py-24 md:py-32 bg-brand-gray border-y border-gray-100">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-start mb-24 gap-12">
-          <div className="max-w-xl">
-            <h4 className="text-brand-accent font-bold uppercase tracking-widest text-xs mb-6">{t.services.tag}</h4>
-            <h2 className="text-5xl font-display font-bold text-brand-dark">{t.services.title}</h2>
-          </div>
-          <p className="text-gray-400 font-light text-lg max-w-sm">
-            {t.services.description}
-          </p>
+        
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h4 className="text-brand-accent font-bold uppercase tracking-[0.25em] text-xs mb-3">
+            {t.services.tag}
+          </h4>
+          <h2 className="text-4xl md:text-5xl font-display font-black text-brand-dark tracking-tight">
+            {t.services.title}
+          </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 mb-20">
-          {t.services.pricing.map((item, idx) => (
-            <div key={idx} className="bg-brand-dark p-10 flex justify-between items-center group hover:bg-brand-accent transition-all duration-500">
-              <div>
-                <p className="text-brand-light text-xs font-bold uppercase tracking-[0.2em] mb-2">{item.tag}</p>
-                <h3 className="text-2xl font-display font-bold text-white uppercase tracking-tighter">{item.duration}</h3>
-              </div>
-              <div className="text-right">
-                <span className="text-4xl font-display font-black text-brand-light">{item.price}</span>
-              </div>
-            </div>
-          ))}
-        </div>
+        {/* 3 Brief & Focused Pricing Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20 items-stretch">
+          {t.services.pricing.map((plan) => {
+            const isFeatured = plan.featured;
+            const bookingUrl = getWhatsAppBookingUrl(plan.title, plan.price, plan.unit);
 
-        {/* Galería Visual con Video de Ejemplo Estratégico */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-20">
-            <div className="relative overflow-hidden group h-[450px] md:h-72">
-                <img src="https://i.imgur.com/v0QXl3G.jpeg" alt="Surf Action 1" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-brand-dark/20 group-hover:bg-transparent transition-colors"></div>
-            </div>
-            
-            {/* Video de Ejemplo - Posición Central Estratégica */}
-            <div className="relative overflow-hidden group h-[450px] md:h-72 shadow-2xl border-4 border-white">
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                >
-                  <source src={exampleVideoUrl} type="video/quicktime" />
-                  <source src={exampleVideoUrl} type="video/mp4" />
-                </video>
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/60 to-transparent opacity-60 group-hover:opacity-20 transition-opacity"></div>
-                <div className="absolute bottom-4 left-4 z-10">
-                  <span className="bg-brand-light text-brand-dark text-[9px] font-black uppercase tracking-[0.2em] px-3 py-1.5 flex items-center gap-2">
-                    <Play size={10} fill="currentColor" />
-                    {lang === 'es' ? 'Ejemplo de Clase' : 'Session Example'}
+            return (
+              <div 
+                key={plan.id}
+                className={`relative p-8 md:p-10 flex flex-col justify-between transition-all duration-300 ${
+                  isFeatured 
+                    ? 'bg-brand-dark text-white shadow-2xl border-2 border-brand-teal ring-4 ring-brand-teal/20 md:-translate-y-2' 
+                    : 'bg-white text-brand-dark shadow-sm hover:shadow-lg border border-gray-200'
+                }`}
+              >
+                {/* Featured Badge */}
+                {isFeatured && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brand-teal text-brand-dark text-[10px] font-black uppercase tracking-[0.25em] py-1 px-4 shadow-sm flex items-center gap-1.5">
+                    <Sparkles size={12} className="text-brand-dark" />
+                    {lang === 'es' ? 'Más Popular' : 'Most Popular'}
+                  </div>
+                )}
+
+                <div>
+                  <span className={`text-[11px] font-bold uppercase tracking-[0.25em] block mb-2 ${
+                    isFeatured ? 'text-brand-light' : 'text-brand-accent'
+                  }`}>
+                    {plan.duration}
                   </span>
+
+                  <h3 className={`text-2xl font-display font-bold tracking-tight mb-8 ${
+                    isFeatured ? 'text-white' : 'text-brand-dark'
+                  }`}>
+                    {plan.title}
+                  </h3>
+
+                  {/* Price */}
+                  <div className="mb-8">
+                    <div className="flex items-baseline gap-2">
+                      <span className={`text-5xl md:text-6xl font-display font-black tracking-tight ${
+                        isFeatured ? 'text-brand-light' : 'text-brand-dark'
+                      }`}>
+                        {plan.price}
+                      </span>
+                      <span className={`text-sm font-bold uppercase tracking-wider ${
+                        isFeatured ? 'text-gray-300' : 'text-gray-500'
+                      }`}>
+                        / {plan.unit}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-            </div>
 
-            <div className="relative overflow-hidden group h-[450px] md:h-72">
-                <img src="https://i.imgur.com/63IhmRS.jpeg" alt="Surf Class 3" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-brand-dark/20 group-hover:bg-transparent transition-colors"></div>
-            </div>
+                {/* Direct Action */}
+                <div>
+                  <a
+                    href={bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`w-full py-4 px-6 flex items-center justify-center gap-2 text-xs font-black uppercase tracking-[0.25em] transition-all duration-300 group ${
+                      isFeatured
+                        ? 'bg-brand-light text-brand-dark hover:bg-white active:scale-95'
+                        : 'bg-brand-dark text-white hover:bg-brand-accent active:scale-95'
+                    }`}
+                  >
+                    <span>{plan.cta}</span>
+                    <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
-        <div className="bg-white p-10 mb-20 border border-gray-100 flex flex-wrap justify-center gap-12">
+        {/* Inclusions summary strip */}
+        <div className="bg-white p-6 md:p-8 mb-20 border border-gray-200 shadow-sm flex flex-wrap justify-center items-center gap-8 md:gap-14">
           {t.services.inclusions.map((item, idx) => (
-            <div key={idx} className="flex items-center gap-4">
-              <div className="bg-brand-gray p-3 text-brand-teal">{item.icon}</div>
-              <span className="text-sm font-bold text-brand-dark uppercase tracking-widest">{item.label}</span>
+            <div key={idx} className="flex items-center gap-3">
+              <div className="text-brand-accent">
+                {item.icon}
+              </div>
+              <span className="text-xs font-bold text-brand-dark uppercase tracking-wider">
+                {item.label}
+              </span>
             </div>
           ))}
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Galería Visual (Sin animaciones) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-16">
+          <div className="relative overflow-hidden h-[380px] md:h-72">
+            <img 
+              src="https://i.imgur.com/v0QXl3G.jpeg" 
+              alt="Surf Action 1" 
+              className="w-full h-full object-cover" 
+            />
+            <div className="absolute inset-0 bg-brand-dark/10 pointer-events-none"></div>
+          </div>
+          
+          <div className="relative overflow-hidden h-[380px] md:h-72">
+            <img 
+              src="https://i.imgur.com/G1mKgjW.jpeg" 
+              alt="Surf Action 2" 
+              className="w-full h-full object-cover" 
+            />
+            <div className="absolute inset-0 bg-brand-dark/10 pointer-events-none"></div>
+          </div>
+
+          <div className="relative overflow-hidden h-[380px] md:h-72">
+            <img 
+              src="https://i.imgur.com/63IhmRS.jpeg" 
+              alt="Surf Class 3" 
+              className="w-full h-full object-cover" 
+            />
+            <div className="absolute inset-0 bg-brand-dark/10 pointer-events-none"></div>
+          </div>
+        </div>
+
+        {/* Modalidades y Niveles (4 Cards Limpias y Profesionales) */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {t.services.items.map((service, index) => (
-            <div key={index} className="bg-white p-10 border border-transparent hover:border-brand-teal/30 transition-all duration-500 group relative overflow-hidden">
-              <div className="text-brand-dark bg-brand-gray p-5 w-fit group-hover:bg-brand-dark group-hover:text-white transition-colors duration-500 mb-8">{service.icon}</div>
-              <h3 className="text-lg font-bold text-brand-dark mb-4 uppercase tracking-tighter">{service.name}</h3>
-              <p className="text-gray-500 text-sm font-light leading-relaxed mb-6">{service.description}</p>
+            <div 
+              key={index} 
+              className="bg-white border border-gray-200 p-8 shadow-sm flex flex-col justify-between"
+            >
+              <div>
+                <div className="text-brand-dark bg-brand-gray p-4 w-fit mb-6">
+                  {service.icon}
+                </div>
+                <h3 className="text-lg font-bold text-brand-dark mb-3 uppercase tracking-tighter">
+                  {service.name}
+                </h3>
+                <p className="text-gray-500 text-sm font-light leading-relaxed">
+                  {service.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
+
+        {/* Videos de Acción (2 Videos en bucle, limpios, sin sonido y sin exceso de texto) */}
+        <div className="pt-12 border-t border-gray-200">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="relative overflow-hidden h-[340px] md:h-[420px] bg-black">
+              <LoopingVideo
+                src="/videos/lesson-video-1.mp4"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="relative overflow-hidden h-[340px] md:h-[420px] bg-black">
+              <LoopingVideo
+                src="/videos/lesson-video-2.mp4"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
   );

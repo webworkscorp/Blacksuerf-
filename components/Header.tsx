@@ -27,7 +27,7 @@ const Header: React.FC = () => {
               <img 
                 src="https://i.imgur.com/txNNC0w.png" 
                 alt="Blackshack Surf School" 
-                className={`transition-all duration-500 brightness-0 invert ${scrolled ? 'h-24 md:h-28' : 'h-32 md:h-44'}`}
+                className={`brightness-0 invert ${scrolled ? 'h-24 md:h-28' : 'h-32 md:h-44'}`}
               />
             </a>
           </div>

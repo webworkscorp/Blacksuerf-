@@ -39,34 +39,74 @@ export const TRANSLATIONS = {
     hero: {
       title: "BIENVENIDO A VIVIR EL",
       titleAccent: "REGALO DEL SURF.",
-      description: "Instrucción técnica y experiencia cultural con surfistas locales de tercera generación en el Caribe sur de Costa Rica.",
+      description: "Instrucción técnica y experiencia cultural con surfistas locales de cuarta generación en el Caribe sur de Costa Rica.",
       cta: "RESERVAR CLASE"
     },
     about: {
       tag: "Sobre la Escuela",
-      title: "Ronald Brown: Pasión, Herencia y Técnica.",
-      description: "Blackshack es una escuela profesional dirigida por Ronald Brown, nativo de Puerto Viejo con más de 25 años de experiencia. Surfista de tercera generación, Ronald ha surfeado olas en México, Perú, Hawái y Tahití, aportando un conocimiento profundo del mar caribeño y un enfoque humano y respetuoso del entorno.",
+      title: "Ronald Brown & Equipo: Pasión, Herencia y Técnica.",
+      description: "Blackshack es una escuela profesional dirigida por Ronald Brown, surfista de cuarta generación con más de 30 años de experiencia, respaldado por un equipo de instructores profesionales con su misma trayectoria, experiencia y pasión por el surf. No se trata de un solo instructor: detrás hay un equipo completo de profesionales locales calificados con la misma experiencia en el mar, garantizando seguridad, técnica y atención personalizada en cada sesión.",
+      philosophyTitle: "Nuestra Filosofía y Metas",
+      philosophy: "nuestra filosofía y metas en blackshack surfschool es compartir el conocimiento y amor por esta disciplina que nos llena tanto de buenas vibras y armonia de vida conectados con la naturaleza en un entorno con la natural trasmitiendo una conexión en armonía con el mar y su biología para preservar y proteger los océanos en conjunción con el amor al surfing",
       stats: [
-        { value: "25+", label: "Años de experiencia" },
-        { value: "3ra", label: "Generación surfista" }
+        { value: "30+", label: "Años de experiencia" },
+        { value: "4ta", label: "Generación surfista" }
       ],
       features: [
-        { title: "Filosofía", desc: "Instrucción personalizada de bienestar y conexión con la naturaleza." },
-        { title: "Local", desc: "Profundo conocimiento de corrientes y la cultura de Puerto Viejo." }
+        { title: "Equipo de Profesionales", desc: "Varios instructores altamente calificados con la misma experiencia y pasión por la enseñanza en el agua." },
+        { title: "Conexión y Respeto", desc: "Profundo conocimiento de corrientes, biodiversidad marina y cultura de Puerto Viejo." }
       ]
     },
     services: {
-      tag: "Nuestras Playas",
-      title: "Planes y Spots",
-      description: "Lecciones en Playa Cocles, Playa Grande, Punta Uva y Playa Negra según condiciones. No es necesario saber nadar para principiantes. Máximo 3 estudiantes por instructor.",
+      tag: "Tarifas Profesionales",
+      title: "Planes y Lecciones de Surf",
+      description: "Instrucción técnica en Playa Cocles, Punta Uva y spots según las condiciones del mar. Grupos reducidos con un máximo de 3 alumnos por instructor para garantizar tu seguridad y evolución rápida.",
       pricing: [
-        { duration: "Sesión de 1h 30min", price: "$55", tag: "Opción Recomendada" },
-        { duration: "Sesión de 2h", price: "$60", tag: "Más popular" }
+        {
+          id: "beginner",
+          level: "Principiante",
+          title: "Lecciones Principiantes",
+          price: "$65",
+          unit: "por persona",
+          duration: "Sesión 2 Horas",
+          tag: "Principiante",
+          featured: false,
+          description: "Ideal para iniciarse desde cero.",
+          features: [],
+          cta: "Reservar"
+        },
+        {
+          id: "intermediate",
+          level: "Intermedio",
+          title: "Lecciones Intermedias",
+          price: "$75",
+          unit: "por persona",
+          duration: "Sesión 2 Horas",
+          tag: "Más Popular",
+          featured: true,
+          description: "Transición al line-up y olas abiertas.",
+          features: [],
+          cta: "Reservar"
+        },
+        {
+          id: "advanced",
+          level: "Avanzado",
+          title: "Lecciones Avanzadas",
+          price: "$80",
+          unit: "por persona",
+          duration: "Sesión 2 Horas",
+          tag: "Avanzado",
+          featured: false,
+          description: "Coaching técnico y alto rendimiento.",
+          features: [],
+          cta: "Reservar"
+        }
       ],
       inclusions: [
-        { label: "Tabla y Leash", icon: <Waves size={18} /> },
-        { label: "Instrucción Técnica", icon: <Award size={18} /> },
-        { label: "Transporte Cercano", icon: <Truck size={18} /> }
+        { label: "Tabla y Leash Profesional", icon: <Waves size={18} /> },
+        { label: "Instrucción Técnica Certificada", icon: <Award size={18} /> },
+        { label: "Transporte Cercano Incluido", icon: <Truck size={18} /> },
+        { label: "Máx 3 Alumnos por Instructor", icon: <Users size={18} /> }
       ],
       items: [
         {
@@ -109,7 +149,7 @@ export const TRANSLATIONS = {
         "Comunicación excelente en español e inglés"
       ],
       badgeTitle: "Instrucción Profesional",
-      badgeDesc: "Más de 25 años de experiencia técnica en el agua.",
+      badgeDesc: "Más de 30 años de experiencia técnica en el agua.",
       testimonials: [
         { author: "Edgar Arias", text: "Profesional y comprometido con los estudiantes. Muy recomendable." },
         { author: "Birgit S.", text: "Me ayudó a mejorar mis habilidades y volveré el próximo año." },
@@ -124,7 +164,7 @@ export const TRANSLATIONS = {
       labelDetails: "Detalles breves",
       placeholderName: "Escribe tu nombre",
       placeholderDetails: "Dinos cuántos son y en qué hotel se hospedan...",
-      levels: ["Principiante", "Intermedio", "Avanzado"],
+      levels: ["Principiante ($65 / persona)", "Intermedio ($75 / persona)", "Avanzado ($80 / persona)", "Clase Privada 1 a 1", "Grupo Grande (+4 personas)"],
       cta: "ENVIAR RESERVA",
       successTitle: "¡Casi listo!",
       successDesc: "Hemos preparado tu mensaje. Revisa tu WhatsApp y presiona 'Enviar'.",
@@ -146,34 +186,74 @@ export const TRANSLATIONS = {
     hero: {
       title: "WELCOME TO THE",
       titleAccent: "GIFT OF SURFING.",
-      description: "Technical instruction and cultural experience with 3rd generation local surfers in the South Caribbean of Costa Rica.",
+      description: "Technical instruction and cultural experience with 4th generation local surfers in the South Caribbean of Costa Rica.",
       cta: "BOOK A LESSON"
     },
     about: {
       tag: "About the School",
-      title: "Ronald Brown: Passion, Heritage & Technique.",
-      description: "Blackshack is a professional school led by Ronald Brown, a Puerto Viejo native with 25+ years of experience. A 3rd generation surfer, Ronald has surfed waves in Mexico, Peru, Hawaii, and Tahiti, bringing deep knowledge of the Caribbean sea and a human-centered, respectful approach to the environment.",
+      title: "Ronald Brown & Team: Passion, Heritage & Technique.",
+      description: "Blackshack is a professional school led by Ronald Brown, a Puerto Viejo native with 30+ years of experience and a 4th-generation surfer, backed by an elite team of qualified local instructors sharing that same extensive background and passion. Beyond Ronald, our full team of certified coaches brings deep knowledge of the ocean, safety, technique, and personalized guidance to every session.",
+      philosophyTitle: "Our Philosophy & Goals",
+      philosophy: "Our philosophy and goals at Blackshack Surf School is to share the knowledge and love for this discipline that fills us with good vibes and harmony of life connected with nature in a natural setting, transmitting a harmonious connection with the sea and its biology to preserve and protect the oceans in conjunction with the love of surfing.",
       stats: [
-        { value: "25+", label: "Years of Experience" },
-        { value: "3rd", label: "Gen Surfer" }
+        { value: "30+", label: "Years of Experience" },
+        { value: "4th", label: "Gen Surfers" }
       ],
       features: [
-        { title: "Philosophy", desc: "Personalized instruction focusing on wellness and nature connection." },
-        { title: "Local", desc: "Deep knowledge of local currents and Puerto Viejo culture." }
+        { title: "Team of Professionals", desc: "A qualified team of local instructors sharing decades of oceanic experience and passion." },
+        { title: "Connection & Respect", desc: "Deep knowledge of Caribbean currents, marine biology, and Puerto Viejo culture." }
       ]
     },
     services: {
-      tag: "Our Beaches",
-      title: "Plans & Spots",
-      description: "Lessons at Playa Cocles, Playa Grande, Punta Uva, and Playa Negra depending on conditions. Swimming skills not required for beginners. Max 3 students per instructor.",
+      tag: "Professional Rates",
+      title: "Surf Plans & Lessons",
+      description: "Technical coaching at Playa Cocles, Punta Uva, and local breaks according to ocean conditions. Small groups with a maximum of 3 students per instructor for safety and rapid progression.",
       pricing: [
-        { duration: "1h 30min Session", price: "$55", tag: "Recommended Option" },
-        { duration: "2h Session", price: "$60", tag: "Most popular" }
+        {
+          id: "beginner",
+          level: "Beginner",
+          title: "Beginner Lessons",
+          price: "$65",
+          unit: "per person",
+          duration: "2-Hour Session",
+          tag: "Beginner",
+          featured: false,
+          description: "Ideal for starting from scratch.",
+          features: [],
+          cta: "Book"
+        },
+        {
+          id: "intermediate",
+          level: "Intermediate",
+          title: "Intermediate Lessons",
+          price: "$75",
+          unit: "per person",
+          duration: "2-Hour Session",
+          tag: "Most Popular",
+          featured: true,
+          description: "Transition to lineup & open faces.",
+          features: [],
+          cta: "Book"
+        },
+        {
+          id: "advanced",
+          level: "Advanced",
+          title: "Advanced Lessons",
+          price: "$80",
+          unit: "per person",
+          duration: "2-Hour Session",
+          tag: "Advanced",
+          featured: false,
+          description: "Technical coaching & high performance.",
+          features: [],
+          cta: "Book"
+        }
       ],
       inclusions: [
-        { label: "Board & Leash", icon: <Waves size={18} /> },
-        { label: "Tech Instruction", icon: <Award size={18} /> },
-        { label: "Nearby Transport", icon: <Truck size={18} /> }
+        { label: "Pro Board & Leash Included", icon: <Waves size={18} /> },
+        { label: "Certified Technical Coaching", icon: <Award size={18} /> },
+        { label: "Nearby Hotel Transport Included", icon: <Truck size={18} /> },
+        { label: "Max 3 Students Per Guide", icon: <Users size={18} /> }
       ],
       items: [
         {
@@ -216,7 +296,7 @@ export const TRANSLATIONS = {
         "Excellent communication in Spanish and English"
       ],
       badgeTitle: "Professional Coaching",
-      badgeDesc: "Over 25 years of technical experience in the water.",
+      badgeDesc: "Over 30 years of technical experience in the water.",
       testimonials: [
         { author: "Edgar Arias", text: "Professional and committed to students. Highly recommended." },
         { author: "Birgit S.", text: "He helped me improve my skills and I will return next year." },
@@ -231,7 +311,7 @@ export const TRANSLATIONS = {
       labelDetails: "Short details",
       placeholderName: "Enter your name",
       placeholderDetails: "Tell us group size and where you are staying...",
-      levels: ["Beginner", "Intermediate", "Advanced"],
+      levels: ["Beginner ($65 / person)", "Intermediate ($75 / person)", "Advanced ($80 / person)", "Private 1-on-1 Lesson", "Large Group (+4 people)"],
       cta: "SEND BOOKING",
       successTitle: "Almost ready!",
       successDesc: "We've prepared your message. Check your WhatsApp and press 'Send'.",

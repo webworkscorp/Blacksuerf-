@@ -14,9 +14,20 @@ const About: React.FC = () => {
             <h2 className="text-5xl font-display font-bold text-brand-dark leading-tight mb-8">
               {t.about.title}
             </h2>
-            <p className="text-lg text-gray-500 font-light leading-relaxed mb-10">
+            <p className="text-lg text-gray-600 font-light leading-relaxed mb-6">
               {t.about.description}
             </p>
+            
+            {t.about.philosophy && (
+              <div className="mb-8 p-6 bg-slate-50/80 border-l-4 border-brand-teal rounded-r-xl shadow-xs">
+                <span className="text-xs font-bold uppercase tracking-widest text-brand-teal block mb-2">
+                  {t.about.philosophyTitle || "Nuestra Filosofía y Metas"}
+                </span>
+                <p className="text-base text-gray-700 italic font-light leading-relaxed">
+                  "{t.about.philosophy}"
+                </p>
+              </div>
+            )}
             
             <div className="grid grid-cols-2 gap-px bg-gray-100 border border-gray-100">
               {t.about.stats.map((stat, i) => (
@@ -30,7 +41,7 @@ const About: React.FC = () => {
 
           <div className="lg:col-span-7 grid md:grid-cols-2 gap-4">
             <div className="space-y-4">
-              <img src="https://i.imgur.com/XuYbhTV.jpeg" alt="Surf Action Pro" className="w-full h-80 object-cover grayscale hover:grayscale-0 transition-all duration-700 shadow-xl" />
+              <img src="https://i.imgur.com/XuYbhTV.jpeg" alt="Surf Action Pro" className="w-full h-80 object-cover shadow-xl" />
               <div className="p-8 border border-gray-100">
                 <Users className="text-brand-teal mb-4" size={32} />
                 <h3 className="text-xl font-bold mb-2">{t.about.features[0].title}</h3>
