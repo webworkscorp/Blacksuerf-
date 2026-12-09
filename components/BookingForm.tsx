@@ -2,6 +2,7 @@
 import React, { useState, useRef } from 'react';
 import { Send, User, Waves, AlignLeft, CheckCircle2 } from 'lucide-react';
 import { BRAND, useLanguage } from '../constants.tsx';
+import { trackPurchaseConversion } from '../utils/analytics.ts';
 
 const BookingForm: React.FC = () => {
   const { t, lang } = useLanguage();
@@ -25,6 +26,19 @@ const BookingForm: React.FC = () => {
                    `👤 *${labelN}:* ${nombre}%0A` +
                    `🌊 *${labelL}:* ${nivel}%0A` +
                    `📝 *${labelD}:* ${detalles}`;
+
+    const normalizedLevel = (nivel || '').toLowerCase();
+    const estimatedValue = normalizedLevel.includes('avanz') || normalizedLevel.includes('advanc')
+      ? 80
+      : normalizedLevel.includes('inter')
+        ? 75
+        : 65;
+
+    trackPurchaseConversion({
+      value: estimatedValue,
+      currency: 'USD',
+      lessonLevel: nivel,
+    });
 
     window.open(`${BRAND.whatsapp}?text=${mensaje}`, '_blank');
     setStatus('success');

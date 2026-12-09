@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { MessageSquare, X, Send, ArrowRight, Loader2 } from 'lucide-react';
 import { GoogleGenAI } from "@google/genai";
 import { useLanguage, BRAND } from '../constants.tsx';
+import { trackContactConversion } from '../utils/analytics.ts';
 
 const MAX_MESSAGES = 7;
 
@@ -27,6 +28,7 @@ const ChatBot: React.FC = () => {
   const [interactionCount, setInteractionCount] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const hasTrackedContactRef = useRef(false);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -36,6 +38,11 @@ const ChatBot: React.FC = () => {
 
   const handleSend = async () => {
     if (!input.trim() || isLoading || isFinished) return;
+
+    if (!hasTrackedContactRef.current) {
+      hasTrackedContactRef.current = true;
+      trackContactConversion('chatbot_inquiry');
+    }
 
     const userMessage = input.trim();
     setInput('');
@@ -139,6 +146,10 @@ const ChatBot: React.FC = () => {
   };
 
   const scrollToBooking = () => {
+    if (!hasTrackedContactRef.current) {
+      hasTrackedContactRef.current = true;
+      trackContactConversion('chatbot_cta');
+    }
     const bookingSection = document.getElementById('booking');
     if (bookingSection) {
       const headerOffset = 90;

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { useLanguage, BRAND } from '../constants.tsx';
+import { trackPurchaseConversion } from '../utils/analytics.ts';
 
 const LoopingVideo: React.FC<{ src: string; className?: string }> = ({ src, className }) => {
   const videoRef = React.useRef<HTMLVideoElement>(null);
@@ -111,6 +112,14 @@ const Services: React.FC = () => {
                     href={bookingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => {
+                      const numericPrice = Number(plan.price.replace(/[^0-9.]/g, ''));
+                      trackPurchaseConversion({
+                        value: Number.isFinite(numericPrice) && numericPrice > 0 ? numericPrice : undefined,
+                        currency: 'USD',
+                        lessonLevel: plan.level,
+                      });
+                    }}
                     className={`w-full py-4 px-6 flex items-center justify-center gap-2 text-xs font-black uppercase tracking-[0.25em] transition-all duration-300 group ${
                       isFeatured
                         ? 'bg-brand-light text-brand-dark hover:bg-white active:scale-95'

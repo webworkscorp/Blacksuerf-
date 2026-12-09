@@ -2,6 +2,7 @@
 import React from 'react';
 import { Facebook, MapPin, Phone, Instagram, Mail, Clock } from 'lucide-react';
 import { BRAND, useLanguage } from '../constants.tsx';
+import { trackContactConversion } from '../utils/analytics.ts';
 
 const Footer: React.FC = () => {
   const { t } = useLanguage();
@@ -16,15 +17,15 @@ const Footer: React.FC = () => {
             <p className="text-gray-400 text-lg max-w-sm mb-8 font-light">{t.footer.desc}</p>
             <div className="flex gap-4">
               <a href={BRAND.facebookUrl} target="_blank" rel="noopener noreferrer" className="bg-white/5 hover:bg-brand-teal hover:text-brand-dark p-3 rounded-none transition-all"><Facebook size={20} /></a>
-              <a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer" className="bg-white/5 hover:bg-brand-teal hover:text-brand-dark p-3 rounded-none transition-all"><Phone size={20} /></a>
-              <a href={`mailto:${BRAND.email}`} className="bg-white/5 hover:bg-brand-teal hover:text-brand-dark p-3 rounded-none transition-all"><Mail size={20} /></a>
+              <a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => trackContactConversion('footer_whatsapp_icon')} className="bg-white/5 hover:bg-brand-teal hover:text-brand-dark p-3 rounded-none transition-all"><Phone size={20} /></a>
+              <a href={`mailto:${BRAND.email}`} onClick={() => trackContactConversion('footer_email')} className="bg-white/5 hover:bg-brand-teal hover:text-brand-dark p-3 rounded-none transition-all"><Mail size={20} /></a>
             </div>
           </div>
           <div>
             <h4 className="text-xs font-black uppercase tracking-[0.3em] text-brand-light mb-6">{t.footer.contact}</h4>
             <ul className="space-y-4 text-gray-400 text-sm">
               <li className="flex items-start gap-3"><MapPin className="text-brand-teal shrink-0" size={18} /><span>{BRAND.location}</span></li>
-              <li><a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 hover:text-brand-teal transition-colors"><Phone className="text-brand-teal shrink-0" size={18} /><span>{BRAND.whatsappNumber}</span></a></li>
+              <li><a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => trackContactConversion('footer_whatsapp_number')} className="flex items-start gap-3 hover:text-brand-teal transition-colors"><Phone className="text-brand-teal shrink-0" size={18} /><span>{BRAND.whatsappNumber}</span></a></li>
               <li className="flex items-start gap-3"><Mail className="text-brand-teal shrink-0" size={18} /><span>{BRAND.email}</span></li>
               <li className="flex items-start gap-3"><Clock className="text-brand-teal shrink-0" size={18} /><span>{BRAND.hours} (Daily)</span></li>
               <li><a href={BRAND.instagramUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 hover:text-brand-teal transition-colors"><Instagram className="text-brand-teal shrink-0" size={18} /><span>{BRAND.instagram}</span></a></li>
